@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="jquery-3.7.1.min"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    input {
+      width: 40px;
+    }
+
+    button {
+      padding: 10px;
+      width: 100px;
+      margin: 10px;
+    }
+
+    #result {
+      width: 130px;
+      padding: 3px 10px;
+    }
+
+    hr {
+      width: 500px;
+      margin: 10px 10px
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Random String Generator</h1>
+  <p>String should be <input type="number" id="length"> characters long</p>
+  <p>Which characters are allowed to our int he strings?</p>
+  <input type="checkbox" checked id="num_dig"> Numeric digits (0-9) <br>
+  <input type="checkbox" checked id="upper_let"> Uppercase letters (A-Z) <br>
+  <input type="checkbox" checked id="lower_let"> Lowercase letters (a-z) <br>
+  <button id="gen-btn">Generate</button>
+  <hr>
+  <h1>Result: <input id="result"></h1>
+  <script>
+    $(function () {
+      $("#gen-btn").on("click", function () {
+        let length = Number($("#length").val())
+        let chars = ''
+        if ($("#num_dig").is(':checked')) {
+          chars += '0123456789'
+        }
+        if ($('#upper_let').is(':checked')) {
+          chars += 'AQWERTYUIOPLKJHGFDSZXCVBNM'
+        }
+        if ($('#lower_let').is(':checked')) {
+          chars += 'qwertyuioplkjhgfdsazxcvbnm'
+        }
+        if (chars === '') {
+          alert("Choose something")
+          return
+        }
+        let result = ''
+        for (let i = 0; i < length; i++) {
+          let randomIndex = Math.floor(Math.random() * chars.length)
+          result += chars[randomIndex]
+        }
+        $('#result').val(result)
+      })
+    })
+  </script>
+</body>
+
+</html>
